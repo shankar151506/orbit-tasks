@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --gradient-aurora: linear-gradient(
+      135deg,
+      rgba(34, 211, 238, 0.12) 0%,
+      rgba(167, 139, 250, 0.12) 50%,
+      rgba(251, 113, 133, 0.08) 100%
+    );
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-orbit-void text-slate-200 antialiased;
+    background-image: var(--gradient-aurora),
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(34, 211, 238, 0.15), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(167, 139, 250, 0.1), transparent);
+    min-height: 100dvh;
+  }
+
+  ::selection {
+    @apply bg-orbit-cyan/30 text-white;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-2xl border border-orbit-border/60 bg-orbit-panel/80 backdrop-blur-xl;
+  }
+
+  .input-orbit {
+    @apply w-full rounded-xl border border-orbit-border bg-orbit-nebula/80 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition focus:border-orbit-cyan/50 focus:ring-2 focus:ring-orbit-cyan/20;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orbit-cyan to-orbit-violet px-5 py-2.5 text-sm font-semibold text-orbit-void shadow-glow transition hover:opacity-90 active:scale-[0.98] disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-orbit-border px-4 py-2 text-sm text-slate-300 transition hover:border-orbit-cyan/40 hover:bg-orbit-cyan/5 hover:text-orbit-cyan;
+  }
+}
